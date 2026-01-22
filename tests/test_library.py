@@ -36,4 +36,16 @@ class TestLibrarySprint2(unittest.TestCase):
         self.lib.borrow_book(1)
         self.lib.return_book(1)
         self.assertEqual(self.lib.books[1]["status"], "Available")
+        
+class TestLibrarySprint3(unittest.TestCase):
+
+    def test_report_contains_header_and_book(self):
+        lib = Library()
+        lib.add_book(1, "1984", "George Orwell")
+
+        report = lib.generate_report()
+
+        self.assertIn("ID | Title | Author | Status", report)
+        self.assertIn("1984", report)
+
 
